@@ -40,11 +40,11 @@ Aplicación full-stack para agilizar el registro previo de huéspedes en hoteles
 ## Capturas de pantalla
 
 <!-- Guardá tus capturas en docs/screenshots/ y descomentá estas líneas -->
-<!--
+
 | Formulario de Check-in | Panel de Recepción |
 | :---: | :---: |
 | ![Formulario](docs/screenshots/formulario.png) | ![Panel](docs/screenshots/recepcion.png) |
--->
+
 
 ---
 
