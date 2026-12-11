@@ -41,10 +41,22 @@ Aplicación full-stack para agilizar el registro previo de huéspedes en hoteles
 
 <!-- Guardá tus capturas en docs/screenshots/ y descomentá estas líneas -->
 
-| Formulario de Check-in | Panel de Recepción |
-| :---: | :---: |
-| ![Formulario](docs/screenshots/formulario.png) | ![Panel](docs/screenshots/recepcion.png) |
+## Capturas de pantalla
 
+### Formulario público para huéspedes
+![Formulario de Check-in](docs/screenshots/formulario.png)
+![Formulario de Check-in](docs/screenshots/formulario2.png)
+
+
+### Formulario público para huéspedes
+![Panel log-in](docs/screenshots/login.png)
+
+### Panel de recepción
+![Panel de Recepción-cargados](docs/screenshots/recepcion.png)
+![Panel de Recepción-pendientes](docs/screenshots/vista-pendientes.png)
+
+### Documentación de la API (Swagger UI)
+![Swagger UI](docs/screenshots/swagger-iu.png)
 
 ---
 
