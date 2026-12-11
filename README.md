@@ -54,7 +54,7 @@ Aplicación full-stack para agilizar el registro previo de huéspedes en hoteles
 ### Inicio de sesión (Panel de recepción)
 
 <p align="center">
-  <img src="docs/screenshots/login.png" alt="Panel log-in" width="320" />
+  <img src="docs/screenshots/login.png" alt="Panel log-in" width="400" />
 </p>
 
 ### Panel de recepción
