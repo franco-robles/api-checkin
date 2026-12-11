@@ -39,10 +39,6 @@ Aplicación full-stack para agilizar el registro previo de huéspedes en hoteles
 
 ## Capturas de pantalla
 
-<!-- Guardá tus capturas en docs/screenshots/ y descomentá estas líneas -->
-
-## Capturas de pantalla
-
 ### Formulario público para huéspedes
 
 <p align="center">
@@ -53,16 +49,22 @@ Aplicación full-stack para agilizar el registro previo de huéspedes en hoteles
  
 ### Inicio de sesión (Panel de recepción)
 
-<p align="center">
-  <img src="docs/screenshots/login.png" alt="Panel log-in" width="500" />
+<p>
+  <img src="docs/screenshots/login.png" alt="Panel log-in" width="600" />
 </p>
 
 ### Panel de recepción
-![Panel de Recepción-cargados](docs/screenshots/recepcion.png)
-![Panel de Recepción-pendientes](docs/screenshots/vista-pendientes.png)
+<p >
+  <img src="docs/screenshots/recepcion.png" alt="Panel log-in" width="700" />
+</p>
+<p >
+  <img src="docs/screenshots/vista-pendientes.png" alt="Panel log-in" width="700" />
+</p>
 
 ### Documentación de la API (Swagger UI)
-![Swagger UI](docs/screenshots/swagger-iu.png)
+<p>
+  <img src="docs/screenshots/swagger-ui.png" alt="Panel log-in" width="700" />
+</p>
 
 ---
 
