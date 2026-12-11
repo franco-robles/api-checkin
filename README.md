@@ -49,21 +49,23 @@ Aplicación full-stack para agilizar el registro previo de huéspedes en hoteles
  
 ### Inicio de sesión (Panel de recepción)
 
-<p>
-  <img src="docs/screenshots/login.png" alt="Panel log-in" width="600" />
+<p align="center">
+  <img src="docs/screenshots/login.png" alt="Inicio de sesión del panel de recepción" width="600" />
 </p>
 
 ### Panel de recepción
-<p >
-  <img src="docs/screenshots/recepcion.png" alt="Panel log-in" width="700" />
+
+<p align="center">
+  <img src="docs/screenshots/recepcion.png" alt="Panel de recepción - Vista general" width="700" />
 </p>
-<p >
-  <img src="docs/screenshots/vista-pendientes.png" alt="Panel log-in" width="700" />
+<p align="center">
+  <img src="docs/screenshots/vista-pendientes.png" alt="Panel de recepción - Check-ins pendientes" width="700" />
 </p>
 
 ### Documentación de la API (Swagger UI)
-<p>
-  <img src="docs/screenshots/swagger-ui.png" alt="Panel log-in" width="700" />
+
+<p align="center">
+  <img src="docs/screenshots/swagger-ui.png" alt="Documentación de la API en Swagger UI" width="700" />
 </p>
 
 ---
@@ -108,7 +110,7 @@ cp .env.example .env
 Levanta la aplicación compilada en un contenedor multi-stage junto con PostgreSQL 16 y persistencia de datos en volumen:
 
 ```bash
-git clone [https://github.com/franco-robles/api-checkin.git](https://github.com/franco-robles/api-checkin.git)
+git clone https://github.com/franco-robles/api-checkin.git
 cd api-checkin
 cp .env.example .env
 docker compose up --build -d
