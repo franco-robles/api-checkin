@@ -44,10 +44,13 @@ Aplicación full-stack para agilizar el registro previo de huéspedes en hoteles
 ## Capturas de pantalla
 
 ### Formulario público para huéspedes
-![Formulario de Check-in](docs/screenshots/formulario.png)
-![Formulario de Check-in](docs/screenshots/formulario2.png)
 
-
+<p align="center">
+  <img src="docs/screenshots/formulario.png" alt="Formulario de Check-in - Parte 1" width="280" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/screenshots/formulario2.png" alt="Formulario de Check-in - Parte 2" width="280" />
+</p>
+ 
 ### Formulario público para huéspedes
 ![Panel log-in](docs/screenshots/login.png)
 
