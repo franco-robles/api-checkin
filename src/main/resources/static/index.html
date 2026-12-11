@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- Meta viewport: Clave para que se adapte a celulares y no se vea diminuto -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/checkin.css">
+    <title>Check-in Hotel</title>
+</head>
+<body>
+    <!-- <main> le dice a los lectores de pantalla que este es el contenido principal -->
+    <main>
+        <h1>Formulario de Ingreso</h1>
+        
+        <!-- El form apunta a la futura ruta de tu backend en Java -->
+        <form id="checkinForm" action="/api/checkin" method="POST">
+            
+            <!-- Input oculto para capturar la reserva desde la URL (Módulo 1 - Tarjeta 3) -->
+            <input type="hidden" id="reserva" name="reserva" value="">
+
+            <!-- Agrupamos los datos lógicamente con fieldset para mejor estructura -->
+            <fieldset>
+                <legend>Datos Personales</legend>
+                
+                <div>
+                    <label for="nombre">Nombre/s</label>
+                    <input type="text" id="nombre" name="nombre" required autocomplete="given-name">
+                </div>
+
+                <div>
+                    <label for="apellido">Apellido</label>
+                    <input type="text" id="apellido" name="apellido" required autocomplete="family-name">
+                </div>
+                
+                <div>
+                    <label for="dni">DNI / Pasaporte / CI</label>
+                    <input type="text" id="dni" name="dni" required autocomplete="off">
+                </div>
+
+                    <div>
+                        <label for="fechaDeNacimiento">Fecha De Nacimiento</label>
+                        <input type="date" id="fechaDeNacimiento" name="fechaDeNacimiento" required autocomplete="off">
+                    </div>
+
+            </fieldset>
+
+            <fieldset>
+                <legend>Contacto y Domicilio</legend>
+
+                <div>
+                    <label for="email">Correo Electrónico</label>
+                    <!-- type="email" levanta el teclado con el arroba (@) directo en el celular -->
+                    <input type="email" id="email" name="email" autocomplete="email">
+                </div>
+
+                <div>
+                    <label for="telefono">Número de Teléfono</label>
+                    <!-- type="tel" levanta el teclado numérico grande de llamadas -->
+                    <input type="tel" id="telefono" name="telefono" required autocomplete="tel">
+                </div>
+
+                <div class="campo-autocomplete">
+                    <label for="nacionalidad">Nacionalidad</label>
+                    <input
+                            type="text"
+                            id="nacionalidad"
+                            name="nacionalidad"
+                            required
+                            autocomplete="off"
+                            placeholder="Escribí o elegí un país..."
+                    >
+                    <ul id="lista-nacionalidades" class="lista-sugerencias" hidden></ul>
+                </div>
+
+                <div>
+                    <label for="provincia">Provincia / Ciudad</label>
+                    <input type="text" id="provincia" name="provincia" required autocomplete="off">
+                </div>
+
+                <div>
+                    <label for="direccion">Dirección de Domicilio</label>
+                    <input type="text" id="direccion" name="direccion" required autocomplete="street-address">
+                </div>
+
+                <div>
+                    <label for="codigo_postal">Código Postal</label>
+                    <input type="text" id="codigo_postal" name="codigo_postal" autocomplete="postal-code">
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Vehículo</legend>
+                
+                <div>
+                    <label for="patente">Patente (Opcional)</label>
+                    <input type="text" id="patente" name="patente" autocomplete="off">
+                </div>
+            </fieldset>
+
+            <!-- Términos y envío -->
+            <div class="terminos-container">
+			    <input type="checkbox" id="terminos" name="terminos">
+			    <label for="terminos" style="margin-bottom: 0;">Acepto los términos y condiciones del hotel</label>
+			</div>
+			<!-- Nuevo: Mensaje de error oculto por defecto -->
+			<span id="error-terminos" style="display: none; color: #dc2626; font-size: 0.85rem; margin-top: 4px;">
+	            Debes aceptar los términos y condiciones para continuar.
+	        </span>
+            <div id="error-formulario" class="error-formulario" hidden></div>
+            <button type="submit">Enviar Check-in</button>
+        </form>
+        <section id="pantalla-exito" class="pantalla-exito" hidden>
+            <div class="icono-exito" aria-hidden="true">✓</div>
+            <h2>¡Check-in enviado!</h2>
+            <p>Tus datos ya fueron recibidos en recepción. Por favor, acercate al mostrador para retirar tu llave.</p>
+            <button type="button" id="btn-nuevo-checkin" class="btn-secundario">
+                Cargar otro pasajero
+            </button>
+        </section>
+    </main>
+    <script type="module" src="js/checkin.js"></script>
+</body>
+</html>

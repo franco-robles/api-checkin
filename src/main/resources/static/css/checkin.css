@@ -1,0 +1,242 @@
+/* Variables de diseño y reseteo básico */
+:root {
+    --color-primario: #2563eb; /* Azul estilo moderno */
+    --color-primario-hover: #1d4ed8;
+    --color-fondo: #f8fafc;
+    --color-texto: #334155;
+    --color-borde: #cbd5e1;
+    --radio-borde: 8px;
+    --espaciado: 16px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.5;
+    padding: var(--espaciado);
+}
+
+/* Contenedor principal centrado */
+main {
+    max-width: 500px; /* En PC no se estira de más, en celular ocupa todo */
+    margin: 0 auto;
+    background: white;
+    padding: 24px;
+    border-radius: var(--radio-borde);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+h1 {
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+/* Estructura del formulario con Flexbox */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px; /* Separación automática entre todos los bloques */
+}
+
+fieldset {
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    padding: var(--espaciado);
+    display: flex;
+    flex-direction: column;
+    gap: 16px; /* Separación entre los campos del mismo grupo */
+}
+
+legend {
+    font-weight: 600;
+    padding: 0 8px;
+    color: var(--color-primario);
+}
+
+/* Estilos de inputs y labels (Mobile-first) */
+label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"] {
+    width: 100%;
+    padding: 12px; /* Área táctil grande para el dedo */
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+/* Efecto al hacer foco en un input */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Contenedor del checkbox */
+.terminos-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+}
+
+input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--color-primario);
+}
+
+/* Botón de envío */
+button[type="submit"] {
+    background-color: var(--color-primario);
+    color: white;
+    border: none;
+    padding: 16px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: var(--radio-borde);
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 8px;
+}
+
+button[type="submit"]:hover {
+    background-color: var(--color-primario-hover);
+}
+
+.error-formulario {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+}
+
+.error-formulario ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.error-formulario li + li {
+    margin-top: 4px;
+}
+
+.input-error {
+    border-color: #dc2626 !important;
+    background-color: #fff5f5;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.pantalla-exito {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    padding: 32px 20px;
+}
+
+.icono-exito {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #dcfce7;
+    color: #166534;
+    font-size: 2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pantalla-exito h2 {
+    color: #1e293b;
+    font-size: 1.4rem;
+}
+
+.pantalla-exito p {
+    color: #475569;
+    max-width: 380px;
+}
+
+.btn-secundario {
+    margin-top: 8px;
+    padding: 10px 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #334155;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-secundario:hover {
+    background-color: #f8fafc;
+}
+
+.campo-autocomplete {
+    position: relative;
+}
+
+.lista-sugerencias {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    margin-top: 4px;
+    padding: 4px 0;
+    list-style: none;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.12);
+    max-height: 210px;
+    overflow-y: auto;
+}
+
+.lista-sugerencias li {
+    padding: 9px 12px;
+    font-size: 0.9rem;
+    color: #334155;
+    cursor: pointer;
+}
+
+.lista-sugerencias li:hover,
+.lista-sugerencias li.activa {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+}
+
+.lista-sugerencias .sin-resultados {
+    color: #64748b;
+    cursor: default;
+}
+
+.lista-sugerencias .sin-resultados:hover {
+    background-color: transparent;
+    color: #64748b;
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Recepción - Check-ins</title>
+    <link rel="stylesheet" href="css/recepcion.css">
+</head>
+<body>
+    <header class="top-bar">
+        <h1>Check-ins Recibidos</h1>
+        <div class="controles">
+            <input type="search" id="buscador" class="input-buscador" placeholder="Buscar por nombre, DNI, reserva o patente...">
+            <button id="btn-actualizar" type="button">Actualizar lista</button>
+            <button id="btn-compartir-link" type="button">Link Check-in</button>
+            <form action="/logout" method="POST" class="form-logout">
+                <button type="submit" class="btn-logout">Cerrar sesión</button>
+            </form>
+        </div>
+    </header>
+
+    <main>
+        <nav class="tabs-estado" role="tablist" aria-label="Estado de check-ins">
+            <button type="button" id="tab-pendientes" class="tab-btn activa" role="tab" aria-selected="true">
+                Pendientes
+            </button>
+            <button type="button" id="tab-cargados" class="tab-btn" role="tab" aria-selected="false">
+                Cargados
+            </button>
+        </nav>
+        <!-- Contenedor para evitar que la tabla rompa el ancho de pantalla si hay muchos datos -->
+        <section class="tabla-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Reserva</th>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>DNI</th>
+                        <th>F. Nac.</th>
+                        <th>Teléfono</th>
+                        <th>Email</th>
+                        <th>Nac.</th>
+                        <th>Prov.</th>
+                        <th>Domicilio</th>
+                        <th>C.P.</th>
+                        <th>Patente</th>
+                        <th>Cargado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <!-- Acá adentro JavaScript va a inyectar cada pasajero que traiga el GET -->
+                <tbody id="tabla-checkins">
+                    <tr>
+                        <td colspan="14" class="estado-vacio">Cargando check-ins...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <!-- Modal para editar un check-in -->
+    <dialog id="modal-editar" class="modal">
+        <form id="form-editar" class="modal-contenido" novalidate>
+            <h2>Editar check-in</h2>
+            <div id="error-edicion" class="error-edicion" hidden></div>
+
+            <div class="grid-edicion">
+                <label>Reserva <input type="text" name="reserva"></label>
+                <label>Nombre * <input type="text" name="nombre" required></label>
+                <label>Apellido * <input type="text" name="apellido" required></label>
+                <label>DNI * <input type="text" name="dni" required></label>
+                <label>Fecha de Nac. * <input type="date" name="fechaDeNacimiento" required></label>
+                <label>Teléfono * <input type="text" name="telefono" required></label>
+                <label>Email <input type="email" name="email"></label>
+                <div class="campo-autocomplete">
+                    <label for="editar-nacionalidad">Nacionalidad *</label>
+                    <input
+                            type="text"
+                            id="editar-nacionalidad"
+                            name="nacionalidad"
+                            required
+                            autocomplete="off"
+                            placeholder="Escribí o elegí un país..."
+                    >
+                    <ul id="lista-nacionalidades-editar" class="lista-sugerencias" hidden></ul>
+                </div>
+                <label>Prov. * <input type="text" name="provincia" ></label>
+                <label>Dirección * <input type="text" name="direccion" required></label>
+                <label>C.P.<input type="text" name="codigo_postal"></label>
+                <label>Patente <input type="text" name="patente"></label>
+            </div>
+
+            <div class="modal-acciones">
+                <button type="button" id="btn-cancelar-editar" class="btn-secundario">Cancelar</button>
+                <button type="submit" id="btn-guardar-editar" class="btn-primario">Guardar cambios</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Modal de confirmación para eliminar -->
+    <dialog id="modal-eliminar" class="modal">
+        <div class="modal-contenido">
+            <h2>Eliminar check-in</h2>
+            <p id="texto-confirmar-eliminar"></p>
+            <div class="modal-acciones">
+                <button type="button" id="btn-cancelar-eliminar" class="btn-secundario">Cancelar</button>
+                <button type="button" id="btn-confirmar-eliminar" class="btn-peligro">Eliminar</button>
+            </div>
+        </div>
+    </dialog>
+    <!-- Modal para compartir el link del formulario -->
+    <dialog id="modal-link" class="modal">
+        <div class="modal-contenido">
+            <h2>Compartir link de Check-in</h2>
+            <p class="texto-ayuda">Enviá este enlace al pasajero para que complete sus datos antes de llegar.</p>
+
+            <div class="grupo-link">
+                <label for="link-reserva">Nº de reserva (opcional)</label>
+                <input
+                        type="text"
+                        id="link-reserva"
+                        placeholder="Ej: RES-1042 (se precarga en el formulario)"
+                        autocomplete="off"
+                >
+            </div>
+
+            <div class="grupo-link">
+                <label for="url-checkin">Enlace para enviar</label>
+                <div class="fila-copiar">
+                    <input type="text" id="url-checkin" readonly>
+                    <button type="button" id="btn-copiar-link" class="btn-primario">Copiar</button>
+                </div>
+            </div>
+
+            <div class="modal-acciones">
+                <button type="button" id="btn-cerrar-link" class="btn-secundario">Cerrar</button>
+            </div>
+        </div>
+    </dialog>
+    <script type="module" src="js/recepcion/recepcion.js"></script>
+</body>
+</html>
